@@ -1,0 +1,1415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend Dev Roadmap 2026</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #09090b;
+        --surface: #111113;
+        --surface2: #1c1c1f;
+        --surface3: #27272a;
+        --border: #2e2e32;
+        --border-soft: #1f1f23;
+        --text: #fafafa;
+        --text-muted: #9f9fa3;
+        --text-dim: #4a4a50;
+        --green: #34d399;
+        --green-dim: #052e16;
+        --green-text: #6ee7b7;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Syne", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 0 0 6rem;
+      }
+
+      /* ── TOP BANNER ── */
+      .banner {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 10px 1rem;
+        text-align: center;
+        font-family: "Geist Mono", monospace;
+        font-size: 11px;
+        color: var(--green);
+        letter-spacing: 0.08em;
+      }
+
+      /* ── HEADER ── */
+      .header {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 3rem 1.25rem 2rem;
+      }
+      .year-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--green-dim);
+        color: var(--green-text);
+        font-family: "Geist Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        margin-bottom: 18px;
+      }
+      .year-tag::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      h1 {
+        font-size: clamp(2.2rem, 7vw, 3.4rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      h1 .dim {
+        color: var(--text-dim);
+      }
+      .subtitle {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.6;
+        max-width: 480px;
+      }
+      .tech-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 16px;
+      }
+      .pill {
+        font-family: "Geist Mono", monospace;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+      }
+
+      /* ── STATS ── */
+      .stats-wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 0 1.25rem 1.5rem;
+      }
+      .overall-progress {
+        background: var(--surface);
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 16px 18px;
+        margin-bottom: 10px;
+      }
+      .prog-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .prog-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-family: "Geist Mono", monospace;
+      }
+      .prog-pct {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--green);
+        font-family: "Geist Mono", monospace;
+      }
+      .track {
+        width: 100%;
+        height: 6px;
+        background: var(--surface3);
+        border-radius: 9999px;
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        background: var(--green);
+        border-radius: 9999px;
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 0%;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .scard {
+        background: var(--surface);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        padding: 12px 8px;
+        text-align: center;
+      }
+      .snum {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .slbl {
+        font-size: 10px;
+        color: var(--text-dim);
+        margin-top: 3px;
+        font-family: "Geist Mono", monospace;
+        letter-spacing: 0.05em;
+      }
+
+      /* ── FILTER BAR ── */
+      .filter-bar {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 0 1.25rem 1.25rem;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .filter-btn {
+        font-family: "Geist Mono", monospace;
+        font-size: 11px;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.15s;
+        letter-spacing: 0.05em;
+      }
+      .filter-btn:hover {
+        border-color: var(--text-dim);
+        color: var(--text);
+      }
+      .filter-btn.active {
+        background: var(--green-dim);
+        border-color: transparent;
+        color: var(--green-text);
+      }
+      .search-wrap {
+        margin-left: auto;
+        position: relative;
+      }
+      .search-icon {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 12px;
+        height: 12px;
+        color: var(--text-dim);
+        pointer-events: none;
+      }
+      #search {
+        font-family: "Geist Mono", monospace;
+        font-size: 12px;
+        padding: 5px 10px 5px 28px;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        width: 180px;
+        outline: none;
+        transition:
+          border-color 0.15s,
+          width 0.2s;
+      }
+      #search:focus {
+        border-color: var(--green);
+        width: 220px;
+      }
+      #search::placeholder {
+        color: var(--text-dim);
+      }
+
+      /* ── SECTIONS ── */
+      .sections {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .section {
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        background: var(--surface);
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .section:hover {
+        border-color: var(--border);
+      }
+      .section.hidden {
+        display: none;
+      }
+
+      .sec-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        width: 100%;
+        text-align: left;
+        color: var(--text);
+        transition: background 0.15s;
+      }
+      .sec-btn:hover {
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .sec-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .sec-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .sec-title-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .sec-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .badge {
+        font-size: 10px;
+        font-weight: 500;
+        padding: 2px 8px;
+        border-radius: 9999px;
+        font-family: "Geist Mono", monospace;
+        letter-spacing: 0.04em;
+      }
+      .complete-badge {
+        background: var(--green-dim);
+        color: var(--green-text);
+        display: none;
+      }
+      .complete-badge.show {
+        display: inline-block;
+      }
+      .new-badge {
+        background: #1a0a2e;
+        color: #c084fc;
+      }
+      .sec-sub {
+        font-size: 11px;
+        color: var(--text-dim);
+        margin-top: 3px;
+        font-family: "Geist Mono", monospace;
+      }
+
+      .sec-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .mini-track {
+        width: 48px;
+        height: 3px;
+        background: var(--surface3);
+        border-radius: 9999px;
+        overflow: hidden;
+      }
+      .mini-fill {
+        height: 100%;
+        border-radius: 9999px;
+        transition: width 0.3s;
+        width: 0%;
+      }
+      .chevron-icon {
+        width: 14px;
+        height: 14px;
+        color: var(--text-dim);
+        transition: transform 0.2s ease;
+        flex-shrink: 0;
+      }
+      .chevron-icon.open {
+        transform: rotate(90deg);
+      }
+
+      /* ── ITEMS ── */
+      .sec-body {
+        border-top: 1px solid var(--border-soft);
+        display: none;
+      }
+      .sec-body.open {
+        display: block;
+      }
+
+      .item {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 10px 16px;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        width: 100%;
+        text-align: left;
+        color: var(--text);
+        border-bottom: 1px solid var(--border-soft);
+        transition: background 0.1s;
+      }
+      .item:last-child {
+        border-bottom: none;
+      }
+      .item:hover {
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .item.hidden {
+        display: none;
+      }
+
+      .chk {
+        width: 15px;
+        height: 15px;
+        border-radius: 4px;
+        border: 1.5px solid var(--border);
+        flex-shrink: 0;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+      }
+      .chk.on {
+        background: var(--green);
+        border-color: var(--green);
+      }
+      .chk svg {
+        width: 9px;
+        height: 9px;
+        stroke: #052e16;
+        stroke-width: 3;
+        fill: none;
+        opacity: 0;
+        transition: opacity 0.1s;
+      }
+      .chk.on svg {
+        opacity: 1;
+      }
+
+      .item-text {
+        font-size: 13px;
+        color: var(--text-muted);
+        flex: 1;
+        line-height: 1.55;
+        transition: color 0.15s;
+      }
+      .item-text.done {
+        text-decoration: line-through;
+        color: var(--text-dim);
+      }
+      .item-text mark {
+        background: rgba(52, 211, 153, 0.2);
+        color: var(--green-text);
+        border-radius: 2px;
+        padding: 0 1px;
+      }
+
+      .done-pill {
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 9999px;
+        background: var(--green-dim);
+        color: var(--green-text);
+        font-family: "Geist Mono", monospace;
+        flex-shrink: 0;
+        margin-top: 2px;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .done-pill.show {
+        opacity: 1;
+      }
+
+      /* ── FOOTER ── */
+      .footer {
+        max-width: 680px;
+        margin: 2.5rem auto 0;
+        padding: 0 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .footer-note {
+        font-size: 11px;
+        color: var(--text-dim);
+        font-family: "Geist Mono", monospace;
+      }
+      .reset-btn {
+        font-family: "Geist Mono", monospace;
+        font-size: 11px;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-dim);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .reset-btn:hover {
+        color: #f87171;
+        border-color: #7f1d1d;
+      }
+
+      /* ── NO RESULTS ── */
+      #no-results {
+        text-align: center;
+        padding: 3rem 0;
+        color: var(--text-dim);
+        font-family: "Geist Mono", monospace;
+        font-size: 13px;
+        display: none;
+      }
+
+      @media (max-width: 480px) {
+        .stat-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        #search {
+          width: 140px;
+        }
+        #search:focus {
+          width: 160px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner">
+      ✦ Updated for 2026 — TypeScript, AI Tools, Security, Animations & more
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+      <div class="year-tag">Frontend Roadmap 2026</div>
+      <h1>Learn Frontend<br /><span class="dim">Step by Step</span></h1>
+      <p class="subtitle">
+        A complete checklist of everything you need to become a job-ready
+        frontend developer in 2026. Check off topics as you learn them.
+      </p>
+      <div class="tech-pills">
+        <span class="pill">HTML5</span>
+        <span class="pill">CSS3</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">TypeScript</span>
+        <span class="pill">React</span>
+        <span class="pill">Next.js</span>
+        <span class="pill">Tailwind</span>
+        <span class="pill">AI Tools</span>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-wrap">
+      <div class="overall-progress">
+        <div class="prog-top">
+          <span class="prog-label">overall progress</span>
+          <span class="prog-pct" id="pct-label">0%</span>
+        </div>
+        <div class="track"><div class="fill" id="main-fill"></div></div>
+      </div>
+      <div class="stat-grid">
+        <div class="scard">
+          <div class="snum" id="s-done">0</div>
+          <div class="slbl">learned</div>
+        </div>
+        <div class="scard">
+          <div class="snum" id="s-left">0</div>
+          <div class="slbl">to go</div>
+        </div>
+        <div class="scard">
+          <div class="snum" id="s-pct">0%</div>
+          <div class="slbl">complete</div>
+        </div>
+        <div class="scard">
+          <div class="snum" id="s-sec">0/0</div>
+          <div class="slbl">topics done</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter + Search -->
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">To learn</button>
+      <button class="filter-btn" data-filter="done">Learned</button>
+      <div class="search-wrap">
+        <svg
+          class="search-icon"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="6.5" cy="6.5" r="4.5" />
+          <path d="M10.5 10.5l3 3" />
+        </svg>
+        <input
+          type="text"
+          id="search"
+          placeholder="search topics…"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+
+    <!-- Sections -->
+    <div class="sections" id="sections"></div>
+    <div id="no-results">No topics match your search.</div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span class="footer-note"
+        >progress auto-saved · click any topic to mark learned</span
+      >
+      <button class="reset-btn" id="reset-btn">reset all</button>
+    </div>
+
+    <script>
+      const SECTIONS = [
+        {
+          id: "html",
+          title: "HTML",
+          level: "Beginner",
+          isNew: false,
+          dot: "#fb923c",
+          bar: "#fb923c",
+          badge: { bg: "#431407", color: "#fdba74" },
+          items: [
+            { id: "h1", text: "Document structure & DOCTYPE declaration" },
+            { id: "h2", text: "Headings, paragraphs, lists, links & anchors" },
+            { id: "h3", text: "Images, audio & video elements" },
+            { id: "h4", text: "Forms: input, select, textarea, button, label" },
+            {
+              id: "h5",
+              text: "Semantic HTML5: header, nav, main, section, article, footer",
+            },
+            {
+              id: "h6",
+              text: "Tables: thead, tbody, tr, td — and when to use them",
+            },
+            {
+              id: "h7",
+              text: "Accessibility: aria-*, role, alt text, tab order",
+            },
+            { id: "h8", text: "Meta tags: viewport, description, Open Graph" },
+            { id: "h9", text: "HTML validation and common mistakes to avoid" },
+          ],
+        },
+        {
+          id: "css",
+          title: "CSS",
+          level: "Beginner",
+          isNew: false,
+          dot: "#60a5fa",
+          bar: "#60a5fa",
+          badge: { bg: "#172554", color: "#93c5fd" },
+          items: [
+            { id: "c1", text: "Selectors, specificity, cascade & inheritance" },
+            { id: "c2", text: "Box model: margin, padding, border, outline" },
+            { id: "c3", text: "Display: block, inline, inline-block, none" },
+            { id: "c4", text: "Flexbox layout — full mastery" },
+            { id: "c5", text: "CSS Grid layout — full mastery" },
+            {
+              id: "c6",
+              text: "Positioning: relative, absolute, fixed, sticky",
+            },
+            {
+              id: "c7",
+              text: "Typography: font-family, size, weight, line-height, letter-spacing",
+            },
+            { id: "c8", text: "Colors, backgrounds, gradients, box-shadow" },
+            { id: "c9", text: "Responsive design & media queries" },
+            { id: "c10", text: "CSS transitions and keyframe @animations" },
+            { id: "c11", text: "CSS custom properties (variables)" },
+            {
+              id: "c12",
+              text: "Pseudo-classes: :hover, :focus, :nth-child, :not",
+            },
+            { id: "c13", text: "Pseudo-elements: ::before, ::after" },
+            { id: "c14", text: "CSS reset & normalize strategies" },
+            {
+              id: "c15",
+              text: "Modern CSS: :has(), container queries, @layer",
+            },
+          ],
+        },
+        {
+          id: "tailwind",
+          title: "Tailwind CSS",
+          level: "Beginner–Intermediate",
+          isNew: false,
+          dot: "#22d3ee",
+          bar: "#22d3ee",
+          badge: { bg: "#083344", color: "#67e8f9" },
+          items: [
+            { id: "tw1", text: "Utility-first workflow and why it works" },
+            { id: "tw2", text: "Spacing, sizing and color scale" },
+            { id: "tw3", text: "Flexbox & Grid utility classes" },
+            { id: "tw4", text: "Responsive prefixes: sm: md: lg: xl: 2xl:" },
+            {
+              id: "tw5",
+              text: "State variants: hover: focus: active: disabled:",
+            },
+            { id: "tw6", text: "Dark mode with dark: variant" },
+            { id: "tw7", text: "Custom theme in tailwind.config.ts" },
+            { id: "tw8", text: "@apply for reusable component classes" },
+            { id: "tw9", text: "Conditional classes with clsx / cn() utility" },
+            {
+              id: "tw10",
+              text: "Tailwind v4 features: CSS-first config, @theme",
+            },
+          ],
+        },
+        {
+          id: "js",
+          title: "JavaScript",
+          level: "Intermediate",
+          isNew: false,
+          dot: "#facc15",
+          bar: "#facc15",
+          badge: { bg: "#422006", color: "#fde68a" },
+          items: [
+            { id: "j1", text: "Variables: var, let, const — scope & hoisting" },
+            { id: "j2", text: "Data types, operators, type coercion" },
+            {
+              id: "j3",
+              text: "Functions: declaration, expression, arrow functions",
+            },
+            {
+              id: "j4",
+              text: "Arrays & array methods: map, filter, reduce, find",
+            },
+            {
+              id: "j5",
+              text: "Objects, destructuring, spread / rest operators",
+            },
+            { id: "j6", text: "DOM selection & manipulation" },
+            {
+              id: "j7",
+              text: "Events: addEventListener, event delegation, bubbling",
+            },
+            { id: "j8", text: "Promises, async/await, fetch API" },
+            { id: "j9", text: "Error handling: try / catch / finally" },
+            { id: "j10", text: "ES6+ modules: import / export" },
+            { id: "j11", text: "localStorage, sessionStorage, cookies" },
+            { id: "j12", text: "JSON: parse, stringify, working with APIs" },
+            { id: "j13", text: "The Event Loop, call stack, microtasks" },
+            { id: "j14", text: "Regular expressions basics" },
+          ],
+        },
+        {
+          id: "typescript",
+          title: "TypeScript",
+          level: "Intermediate",
+          isNew: false,
+          dot: "#818cf8",
+          bar: "#818cf8",
+          badge: { bg: "#1e1b4b", color: "#a5b4fc" },
+          items: [
+            { id: "ts1", text: "Why TypeScript? Benefits over plain JS" },
+            {
+              id: "ts2",
+              text: "Basic types: string, number, boolean, any, unknown",
+            },
+            { id: "ts3", text: "Arrays, tuples, enums" },
+            { id: "ts4", text: "Interfaces and type aliases" },
+            {
+              id: "ts5",
+              text: "Union types, intersection types, optional properties",
+            },
+            { id: "ts6", text: "Generics: functions, interfaces, components" },
+            {
+              id: "ts7",
+              text: "Utility types: Partial, Required, Pick, Omit, Record",
+            },
+            { id: "ts8", text: "Typing React props, state, events & refs" },
+            { id: "ts9", text: "tsconfig.json — strict mode and key options" },
+          ],
+        },
+        {
+          id: "react",
+          title: "React",
+          level: "Intermediate",
+          isNew: false,
+          dot: "#38bdf8",
+          bar: "#38bdf8",
+          badge: { bg: "#082f49", color: "#7dd3fc" },
+          items: [
+            { id: "r1", text: "JSX syntax and expressions" },
+            { id: "r2", text: "Functional components & props" },
+            { id: "r3", text: "useState and controlled re-rendering" },
+            { id: "r4", text: "useEffect: side effects, deps array, cleanup" },
+            { id: "r5", text: "useRef, useMemo, useCallback" },
+            {
+              id: "r6",
+              text: "Conditional rendering and list rendering with keys",
+            },
+            {
+              id: "r7",
+              text: "Component composition, children, slots pattern",
+            },
+            { id: "r8", text: "Lifting state up & prop drilling" },
+            { id: "r9", text: "Context API for shared state" },
+            { id: "r10", text: "Custom hooks — extract & reuse logic" },
+            {
+              id: "r11",
+              text: "React Router v6: routes, params, nested routes",
+            },
+            {
+              id: "r12",
+              text: "Forms: controlled inputs, validation, React Hook Form",
+            },
+            { id: "r13", text: "Error boundaries and Suspense" },
+            {
+              id: "r14",
+              text: "React 19 features: useActionState, useFormStatus",
+            },
+          ],
+        },
+        {
+          id: "nextjs",
+          title: "Next.js",
+          level: "Intermediate–Advanced",
+          isNew: false,
+          dot: "#e4e4e7",
+          bar: "#e4e4e7",
+          badge: { bg: "#18181b", color: "#a1a1aa" },
+          items: [
+            { id: "n1", text: "App Router file-based routing" },
+            {
+              id: "n2",
+              text: "Server Components vs Client Components ('use client')",
+            },
+            {
+              id: "n3",
+              text: "layout.tsx, page.tsx, loading.tsx, error.tsx, not-found.tsx",
+            },
+            { id: "n4", text: "next/link, next/image, next/font" },
+            {
+              id: "n5",
+              text: "Data fetching with fetch() in server components",
+            },
+            { id: "n6", text: "Server Actions for form mutations" },
+            {
+              id: "n7",
+              text: "Dynamic routes, catch-all routes, route params",
+            },
+            { id: "n8", text: "Metadata API and dynamic OG images" },
+            { id: "n9", text: "Middleware for auth and redirects" },
+            { id: "n10", text: "Route Handlers (API routes)" },
+            { id: "n11", text: "Parallel routes and intercepting routes" },
+            {
+              id: "n12",
+              text: "Deploying to Vercel — env vars, domains, CI/CD",
+            },
+          ],
+        },
+        {
+          id: "figma",
+          title: "Figma & Design Skills",
+          level: "Intermediate",
+          isNew: true,
+          dot: "#f472b6",
+          bar: "#f472b6",
+          badge: { bg: "#4a044e", color: "#f0abfc" },
+          items: [
+            {
+              id: "fig1",
+              text: "Reading Figma files: frames, layers, components",
+            },
+            {
+              id: "fig2",
+              text: "Inspecting spacing, typography & colors in Dev Mode",
+            },
+            { id: "fig3", text: "Exporting assets: SVG, PNG, WebP from Figma" },
+            {
+              id: "fig4",
+              text: "Converting Figma layouts to pixel-perfect HTML/CSS",
+            },
+            { id: "fig5", text: "Design tokens: colors, spacing, type scales" },
+            {
+              id: "fig6",
+              text: "Responsive layouts: auto layout & constraints",
+            },
+            {
+              id: "fig7",
+              text: "Basic UX principles: hierarchy, contrast, whitespace",
+            },
+          ],
+        },
+        {
+          id: "animations",
+          title: "Animations & Motion",
+          level: "Intermediate",
+          isNew: true,
+          dot: "#fb7185",
+          bar: "#fb7185",
+          badge: { bg: "#4c0519", color: "#fda4af" },
+          items: [
+            { id: "an1", text: "CSS transitions: timing functions, delays" },
+            { id: "an2", text: "CSS keyframe animations: @keyframes" },
+            {
+              id: "an3",
+              text: "Scroll-triggered animations with Intersection Observer",
+            },
+            { id: "an4", text: "CSS scroll-driven animations (2024+)" },
+            {
+              id: "an5",
+              text: "Framer Motion for React: animate, variants, layout",
+            },
+            {
+              id: "an6",
+              text: "GSAP basics: tweens, timelines, ScrollTrigger",
+            },
+            {
+              id: "an7",
+              text: "Micro-interactions: hover states, button feedback",
+            },
+            {
+              id: "an8",
+              text: "Performance: will-change, compositor layers, GPU animation",
+            },
+          ],
+        },
+        {
+          id: "api",
+          title: "APIs & Data Fetching",
+          level: "Intermediate",
+          isNew: false,
+          dot: "#4ade80",
+          bar: "#4ade80",
+          badge: { bg: "#052e16", color: "#86efac" },
+          items: [
+            {
+              id: "api1",
+              text: "REST API concepts: GET, POST, PUT, DELETE, status codes",
+            },
+            { id: "api2", text: "fetch() — headers, body, error handling" },
+            { id: "api3", text: "Async/await patterns for data fetching" },
+            {
+              id: "api4",
+              text: "TanStack Query (React Query) — caching, refetching, mutations",
+            },
+            {
+              id: "api5",
+              text: "GraphQL basics: queries, mutations, Apollo Client",
+            },
+            {
+              id: "api6",
+              text: "Authentication headers: Bearer tokens, cookies",
+            },
+            { id: "api7", text: "Environment variables for API keys" },
+            { id: "api8", text: "WebSockets & real-time updates basics" },
+          ],
+        },
+        {
+          id: "aitools",
+          title: "AI Tools for Developers",
+          level: "All levels",
+          isNew: true,
+          dot: "#c084fc",
+          bar: "#c084fc",
+          badge: { bg: "#3b0764", color: "#d8b4fe" },
+          items: [
+            {
+              id: "ai1",
+              text: "GitHub Copilot: inline suggestions, chat, code explain",
+            },
+            {
+              id: "ai2",
+              text: "Claude / ChatGPT for debugging and code review",
+            },
+            {
+              id: "ai3",
+              text: "Writing effective prompts for code generation",
+            },
+            { id: "ai4", text: "AI for writing tests and documentation" },
+            { id: "ai5", text: "v0 by Vercel: AI-generated React components" },
+            { id: "ai6", text: "Cursor IDE: AI-first code editor workflow" },
+            {
+              id: "ai7",
+              text: "When NOT to trust AI — validating generated code",
+            },
+            {
+              id: "ai8",
+              text: "Avoiding IP / security risks when using AI tools",
+            },
+          ],
+        },
+        {
+          id: "perf",
+          title: "Performance & Web Vitals",
+          level: "Intermediate–Advanced",
+          isNew: false,
+          dot: "#fbbf24",
+          bar: "#fbbf24",
+          badge: { bg: "#431407", color: "#fcd34d" },
+          items: [
+            {
+              id: "p1",
+              text: "Core Web Vitals: LCP, INP, CLS — what they mean",
+            },
+            { id: "p2", text: "Lighthouse audit: running and reading reports" },
+            {
+              id: "p3",
+              text: "Image optimization: WebP, AVIF, lazy loading, srcset",
+            },
+            {
+              id: "p4",
+              text: "Font optimization: font-display, subsetting, preload",
+            },
+            {
+              id: "p5",
+              text: "Code splitting and lazy loading with React.lazy",
+            },
+            {
+              id: "p6",
+              text: "Bundle analysis: webpack-bundle-analyzer / next-bundle-analyzer",
+            },
+            {
+              id: "p7",
+              text: "Caching strategies: HTTP cache, service workers basics",
+            },
+            {
+              id: "p8",
+              text: "Server-side rendering vs static vs client-side rendering",
+            },
+            {
+              id: "p9",
+              text: "Critical rendering path — how browsers paint pages",
+            },
+          ],
+        },
+        {
+          id: "a11y",
+          title: "Accessibility (a11y)",
+          level: "Intermediate",
+          isNew: false,
+          dot: "#34d399",
+          bar: "#34d399",
+          badge: { bg: "#052e16", color: "#6ee7b7" },
+          items: [
+            { id: "ax1", text: "WCAG 2.2 guidelines: levels A, AA, AAA" },
+            { id: "ax2", text: "Semantic HTML as the a11y foundation" },
+            {
+              id: "ax3",
+              text: "Keyboard navigation: focus management, tab order",
+            },
+            {
+              id: "ax4",
+              text: "ARIA roles, states, properties — when to use them",
+            },
+            {
+              id: "ax5",
+              text: "Color contrast requirements (4.5:1 for normal text)",
+            },
+            {
+              id: "ax6",
+              text: "Screen reader testing: NVDA, VoiceOver basics",
+            },
+            {
+              id: "ax7",
+              text: "Accessible forms: labels, errors, descriptions",
+            },
+            {
+              id: "ax8",
+              text: "European Accessibility Act (EAA) compliance — 2025+",
+            },
+          ],
+        },
+        {
+          id: "security",
+          title: "Frontend Security",
+          level: "Intermediate",
+          isNew: true,
+          dot: "#f87171",
+          bar: "#f87171",
+          badge: { bg: "#450a0a", color: "#fca5a5" },
+          items: [
+            { id: "sec1", text: "XSS: what it is and how to prevent it" },
+            { id: "sec2", text: "CSRF: tokens, SameSite cookies" },
+            { id: "sec3", text: "Content Security Policy (CSP) headers" },
+            { id: "sec4", text: "HTTPS, HSTS, secure cookies" },
+            { id: "sec5", text: "Never expose API keys in frontend code" },
+            { id: "sec6", text: "Input sanitization and validation" },
+            { id: "sec7", text: "Dependency auditing: npm audit, Snyk" },
+            {
+              id: "sec8",
+              text: "OWASP Top 10 — frontend-relevant vulnerabilities",
+            },
+          ],
+        },
+        {
+          id: "testing",
+          title: "Testing",
+          level: "Advanced",
+          isNew: false,
+          dot: "#a78bfa",
+          bar: "#a78bfa",
+          badge: { bg: "#2e1065", color: "#c4b5fd" },
+          items: [
+            { id: "te1", text: "Why test? Unit, integration, E2E explained" },
+            { id: "te2", text: "Jest: describe, test, expect, mocking" },
+            {
+              id: "te3",
+              text: "React Testing Library: render, screen, userEvent",
+            },
+            {
+              id: "te4",
+              text: "Testing user interactions — not implementation details",
+            },
+            {
+              id: "te5",
+              text: "Playwright: writing E2E tests, selectors, assertions",
+            },
+            { id: "te6", text: "Visual regression testing basics" },
+            { id: "te7", text: "Code coverage — what's useful vs misleading" },
+            { id: "te8", text: "Testing in CI/CD pipelines" },
+          ],
+        },
+        {
+          id: "tools",
+          title: "Dev Tools & Workflow",
+          level: "All levels",
+          isNew: false,
+          dot: "#94a3b8",
+          bar: "#94a3b8",
+          badge: { bg: "#0f172a", color: "#94a3b8" },
+          items: [
+            { id: "t1", text: "Git: init, add, commit, push, pull, stash" },
+            {
+              id: "t2",
+              text: "Git branching: feature branches, merge, rebase",
+            },
+            {
+              id: "t3",
+              text: "GitHub: repos, pull requests, code review, issues",
+            },
+            { id: "t4", text: "VS Code: extensions, multi-cursor, shortcuts" },
+            {
+              id: "t5",
+              text: "npm / pnpm: install, scripts, package.json, lock files",
+            },
+            {
+              id: "t6",
+              text: "Browser DevTools: Elements, Console, Network, Performance",
+            },
+            {
+              id: "t7",
+              text: "ESLint + Prettier: config and auto-format on save",
+            },
+            { id: "t8", text: "Vite: fast local dev, HMR, build output" },
+            {
+              id: "t9",
+              text: "Vercel / Netlify: deploy from GitHub in one click",
+            },
+          ],
+        },
+        {
+          id: "advanced",
+          title: "Architecture & Advanced",
+          level: "Advanced",
+          isNew: false,
+          dot: "#818cf8",
+          bar: "#818cf8",
+          badge: { bg: "#1e1b4b", color: "#a5b4fc" },
+          items: [
+            {
+              id: "adv1",
+              text: "Component design patterns: compound, render props, HOC",
+            },
+            {
+              id: "adv2",
+              text: "State management: Zustand, Jotai or Redux Toolkit",
+            },
+            { id: "adv3", text: "Monorepos with Turborepo or Nx" },
+            {
+              id: "adv4",
+              text: "Design systems: tokens, Storybook, component docs",
+            },
+            { id: "adv5", text: "Micro-frontends: when and why" },
+            {
+              id: "adv6",
+              text: "PWA basics: manifest, service workers, offline",
+            },
+            { id: "adv7", text: "WebSockets and real-time UI patterns" },
+            {
+              id: "adv8",
+              text: "shadcn/ui, Radix UI: headless component libraries",
+            },
+            { id: "adv9", text: "Authentication: NextAuth.js, Clerk, Auth0" },
+            {
+              id: "adv10",
+              text: "Database basics for frontend devs: Prisma + PostgreSQL",
+            },
+          ],
+        },
+      ];
+
+      // ── State ──
+      let checked = {};
+      let openSecs = { html: true };
+      let filter = "all";
+      let query = "";
+
+      function load() {
+        try {
+          const s = localStorage.getItem("roadmap2026");
+          if (s) {
+            const d = JSON.parse(s);
+            checked = d.checked || {};
+            openSecs = d.open || { html: true };
+          }
+        } catch (e) {}
+      }
+      function persist() {
+        localStorage.setItem(
+          "roadmap2026",
+          JSON.stringify({ checked, open: openSecs }),
+        );
+      }
+
+      // ── Computed ──
+      function totalAll() {
+        return SECTIONS.reduce((a, s) => a + s.items.length, 0);
+      }
+      function doneAll() {
+        return Object.values(checked).filter(Boolean).length;
+      }
+      function secDone(s) {
+        return s.items.filter((i) => checked[i.id]).length;
+      }
+      function secsDoneCount() {
+        return SECTIONS.filter((s) => secDone(s) === s.items.length).length;
+      }
+
+      // ── Stats update ──
+      function updateStats() {
+        const total = totalAll(),
+          done = doneAll();
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById("main-fill").style.width = pct + "%";
+        document.getElementById("pct-label").textContent = pct + "%";
+        document.getElementById("s-done").textContent = done;
+        document.getElementById("s-left").textContent = total - done;
+        document.getElementById("s-pct").textContent = pct + "%";
+        document.getElementById("s-sec").textContent =
+          secsDoneCount() + "/" + SECTIONS.length;
+      }
+
+      // ── Highlight search match ──
+      function highlight(text, q) {
+        if (!q) return text;
+        const re = new RegExp(
+          "(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")",
+          "gi",
+        );
+        return text.replace(re, "<mark>$1</mark>");
+      }
+
+      // ── Item visibility ──
+      function itemVisible(item) {
+        const matchFilter =
+          filter === "all" ||
+          (filter === "done" && checked[item.id]) ||
+          (filter === "active" && !checked[item.id]);
+        const matchQuery =
+          !query || item.text.toLowerCase().includes(query.toLowerCase());
+        return matchFilter && matchQuery;
+      }
+
+      // ── Render all ──
+      function render() {
+        const container = document.getElementById("sections");
+        container.innerHTML = "";
+        let anyVisible = false;
+
+        SECTIONS.forEach((sec) => {
+          const done = secDone(sec),
+            total = sec.items.length;
+          const pct = total ? Math.round((done / total) * 100) : 0;
+          const isOpen = !!openSecs[sec.id];
+
+          const visibleItems = sec.items.filter(itemVisible);
+          if (visibleItems.length === 0) return;
+          anyVisible = true;
+
+          const secEl = document.createElement("div");
+          secEl.className = "section";
+          secEl.dataset.id = sec.id;
+
+          const itemsHTML = sec.items
+            .map((item) => {
+              const vis = itemVisible(item);
+              const ck = !!checked[item.id];
+              return `
+        <button class="item${vis ? "" : " hidden"}" onclick="toggleItem('${item.id}')">
+          <div class="chk${ck ? " on" : ""}" data-chk="${item.id}">
+            <svg viewBox="0 0 10 10"><polyline points="1,5 3.5,8 9,2"/></svg>
+          </div>
+          <span class="item-text${ck ? " done" : ""}" data-lbl="${item.id}">${highlight(item.text, query)}</span>
+          <span class="done-pill${ck ? " show" : ""}" data-pill="${item.id}">done</span>
+        </button>`;
+            })
+            .join("");
+
+          secEl.innerHTML = `
+      <button class="sec-btn" onclick="toggleSec('${sec.id}')">
+        <span class="sec-dot" style="background:${sec.dot};"></span>
+        <div class="sec-info">
+          <div class="sec-title-row">
+            <span class="sec-name">${sec.title}</span>
+            <span class="badge" style="background:${sec.badge.bg};color:${sec.badge.color};">${sec.level}</span>
+            ${sec.isNew ? '<span class="badge new-badge">2026</span>' : ""}
+            <span class="badge complete-badge${done === total ? " show" : ""}" data-cbadge="${sec.id}">complete</span>
+          </div>
+          <div class="sec-sub" data-sub="${sec.id}">${done}/${total} topics</div>
+        </div>
+        <div class="sec-right">
+          <div class="mini-track">
+            <div class="mini-fill" data-mf="${sec.id}" style="width:${pct}%;background:${sec.bar};"></div>
+          </div>
+          <svg class="chevron-icon${isOpen ? " open" : ""}" data-chev="${sec.id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </div>
+      </button>
+      <div class="sec-body${isOpen ? " open" : ""}" data-body="${sec.id}">${itemsHTML}</div>
+    `;
+
+          container.appendChild(secEl);
+        });
+
+        document.getElementById("no-results").style.display = anyVisible
+          ? "none"
+          : "block";
+        updateStats();
+      }
+
+      // ── Toggle item ──
+      window.toggleItem = function (id) {
+        checked[id] = !checked[id];
+        persist();
+
+        const chk = document.querySelector(`[data-chk="${id}"]`);
+        const lbl = document.querySelector(`[data-lbl="${id}"]`);
+        const pill = document.querySelector(`[data-pill="${id}"]`);
+        if (chk) chk.classList.toggle("on", !!checked[id]);
+        if (lbl) lbl.classList.toggle("done", !!checked[id]);
+        if (pill) pill.classList.toggle("show", !!checked[id]);
+
+        if (filter !== "all") {
+          render();
+          return;
+        }
+
+        const sec = SECTIONS.find((s) => s.items.some((i) => i.id === id));
+        if (sec) {
+          const done = secDone(sec),
+            total = sec.items.length;
+          const pct = total ? Math.round((done / total) * 100) : 0;
+          const mf = document.querySelector(`[data-mf="${sec.id}"]`);
+          const sub = document.querySelector(`[data-sub="${sec.id}"]`);
+          const cb = document.querySelector(`[data-cbadge="${sec.id}"]`);
+          if (mf) mf.style.width = pct + "%";
+          if (sub) sub.textContent = done + "/" + total + " topics";
+          if (cb) cb.classList.toggle("show", done === total);
+        }
+        updateStats();
+      };
+
+      // ── Toggle section ──
+      window.toggleSec = function (id) {
+        openSecs[id] = !openSecs[id];
+        persist();
+        const body = document.querySelector(`[data-body="${id}"]`);
+        const chev = document.querySelector(`[data-chev="${id}"]`);
+        if (body) body.classList.toggle("open", !!openSecs[id]);
+        if (chev) chev.classList.toggle("open", !!openSecs[id]);
+      };
+
+      // ── Filter ──
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filter = btn.dataset.filter;
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          render();
+        });
+      });
+
+      // ── Search ──
+      document.getElementById("search").addEventListener("input", (e) => {
+        query = e.target.value.trim();
+        if (query) {
+          openSecs = {};
+          SECTIONS.forEach((s) => (openSecs[s.id] = true));
+        }
+        render();
+      });
+
+      // ── Reset ──
+      document.getElementById("reset-btn").addEventListener("click", () => {
+        if (!confirm("Reset all progress?")) return;
+        checked = {};
+        persist();
+        render();
+      });
+
+      // ── Init ──
+      load();
+      render();
+    </script>
+  </body>
+</html>
